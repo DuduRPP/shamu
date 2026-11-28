@@ -1,10 +1,16 @@
 # Continuous integration
 
-Look for existing workflows and required checks. Extend the current pipeline with missing verification. If the project has no CI, create a workflow using its own verification commands.
+Look for existing app workflows and required checks. Extend the app’s pipeline with missing verification. If the app has no CI, create its own workflow, such as `.github/workflows/ci.yml`, using the project’s verification commands.
 
 - Read the lockfile, build files, and project instructions. Install dependencies reproducibly and run the same commands in CI that developers run locally. Include the applicable build, lint, formatter check, static analysis such as type checking, and tests. Keep local exploratory browser checks in the test specification.
 - Use a stable job name for the aggregate required check. Keep the job reporting a result on every relevant PR. A required step fails the job when its check fails.
 - Check the run for the proposed PR commit (or GitHub’s corresponding merge commit). Address failed checks and wait for pending checks before marking the PR ready.
+
+## Shamu template checks
+
+The [template workflow](../.github/workflows/shamu-template-checks.yml) checks patch whitespace and local documentation links. In Shamu, it runs on pull requests, merge queues, and default-branch pushes. In a new project created from the template, the check job runs on the initial push that creates the default branch. Later events can appear as skipped entries in Actions. [GitHub push event](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#push)
+
+The README badge reports the upstream Shamu workflow. Require your app’s own checks for app pull requests.
 
 ## Enforce the checks on GitHub
 
