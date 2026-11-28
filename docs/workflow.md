@@ -1,10 +1,10 @@
 # Feature workflow
 
-A request to build a feature starts this workflow under the [repository instructions](../AGENTS.md). Use one main coordinating session per project and keep it available for requirements and coordination. The feature’s design session coordinates its implementation and review.
+A request to design or build a feature starts this workflow under the [repository instructions](../AGENTS.md). Use one main coordinating session per project and keep it available for requirements and coordination. The feature’s design session coordinates its implementation and review.
 
 Inspect the checkout first. Find matching work in the project’s GitHub repository when reachable. Use existing issues, approvals, sessions, branches, and pull requests to resume at the first incomplete stage. If lookup is unavailable, start requirements locally. Verify the GitHub repository from the configured remotes before publishing.
 
-Follow [feature progress](progress.md) from issue creation through merge. For local work, keep the artifacts, approvals, and status in the feature worktree and use the same interactive gate for implementation. Draft-only and design-only requests stop at the requested artifact.
+Follow [feature progress](progress.md) from issue creation through merge. For local work, keep the artifacts, approvals, and status in the feature worktree and use the same interactive gate for implementation. An unqualified design request follows the same workflow and pauses at interactive approval. Resume from any existing draft and request approval once both documents and the requirements are settled. An explicit draft-only request stops at the artifact. For explicit design-only work, end after design review.
 
 ## Reuse feature context
 
@@ -47,6 +47,8 @@ Use [`$design-and-test`](../.agents/skills/design-and-test/SKILL.md) in the feat
 
 One selection can approve both named revisions. Record the human’s actual answer, question or session reference, and the requirements and document revisions it covers. Revisions requested by the user must receive a new interactive review. Reuse earlier approvals if they still cover the exact requirements, architecture, and test specification, including an older combined plan that covers both documents.
 
+When approval arrives, continue in the same feature session. Verify the exact approved revisions and resolve routine readiness issues, then dispatch implementation. Update issue progress and continue to independent review and the ready PR. Stop only at an explicit scope limit, a genuine blocker, or a required human decision.
+
 ### Check readiness before implementation
 
 Check readiness for each slice, using the issue and linked records or the local equivalents.
@@ -75,10 +77,10 @@ The feature session delegates independent review to a fresh [review worker](../.
 
 ### Hand off for maintainer review
 
-The feature coordinator finishes the GitHub handoff before reporting completion.
+The feature coordinator finishes the GitHub handoff before reporting completion. Check the root README against the delivered application, update stale template content within the assigned scope, and include the README changes in review.
 
 1. Re-read the PR and verify that required checks passed and independent review cleared all blocking findings for its current head. If the head changes, verify the new head before continuing.
-2. Update the PR with the delivered behavior, linked issues and approvals, verification, and independent review results. Distinguish verified results from missing evidence. For UI changes, reuse one or two verified screenshots with sample data if the reviewed revision preserves the captured behavior. Recapture affected views if it changed. Pick states that help the maintainer evaluate the change and caption each with what it shows. Attach them to the existing PR with GitHub's attachment support. A recent GitHub CLI supports `gh pr edit --attach`. If attachments are unavailable, link existing repository-scoped evidence when available and report any missing screenshots.
+2. Update the PR with the delivered behavior, linked issues and approvals, verification, and independent review results. Distinguish verified results from missing evidence. For UI changes, reuse one or two verified screenshots with sample data if the reviewed revision preserves the captured behavior. Recapture affected views if it changed. Pick states that help the maintainer evaluate the change and caption each with what it shows. Attach them to the existing PR with GitHub's attachment support. Read back the PR and verify that each image uses an accessible GitHub attachment or repository URL. Remove relative placeholders and duplicates. A recent GitHub CLI supports `gh pr edit --attach`. If attachments are unavailable, link existing repository-scoped evidence when available and report any missing screenshots.
 3. Mark the PR ready for review using the GitHub connector or `gh pr ready` and verify the transition. Update the linked issues and their progress with the PR link, the criteria verified, the tested commit, and the next action for the maintainer. Leave issues open until the merge delivers their scope. Sync the linked Project to its review status when accessible. Record a pending Project sync in issue progress if access is unavailable and proceed with the handoff.
 4. Return the ready PR link and any actual limitations. Leave review and merge to the maintainer. When a merge is later verified, record it in issue progress and sync completed work.
 
