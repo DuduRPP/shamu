@@ -7,6 +7,7 @@
 <p align="center">A GitHub template for teams building features with Orca and coding agents.</p>
 
 <p align="center">
+  <a href="https://github.com/DuduRPP/shamu/actions/workflows/shamu-template-checks.yml"><img src="https://github.com/DuduRPP/shamu/actions/workflows/shamu-template-checks.yml/badge.svg?branch=main&amp;event=push" alt="Shamu template checks"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-086a6f" alt="MIT license"></a>
 </p>
 
@@ -25,7 +26,7 @@ gh repo create my-app --template DuduRPP/shamu --private --clone
 cd my-app
 ```
 
-1. Add your app’s install and verification commands to [`AGENTS.md`](AGENTS.md). Keep or set up CI for your app. [CI guide](docs/ci.md)
+1. Add your app’s install and verification commands to [`AGENTS.md`](AGENTS.md). Keep or set up CI for your app. [App and template CI](docs/ci.md)
 2. Open the checkout in Orca and start Codex Chat at the project root.
 3. Ask for your first feature.
 
