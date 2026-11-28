@@ -47,6 +47,8 @@ Use [`$design-and-test`](../.agents/skills/design-and-test/SKILL.md) in the feat
 
 One selection can approve both named revisions. Record the human’s actual answer, question or session reference, and the requirements and document revisions it covers. Revisions requested by the user must receive a new interactive review. Reuse earlier approvals if they still cover the exact requirements, architecture, and test specification, including an older combined plan that covers both documents.
 
+When approval arrives, continue in the same feature session. Verify the exact approved revisions and resolve routine readiness issues, then dispatch implementation. Update issue progress and continue to independent review and the ready PR. Stop only at an explicit scope limit, a genuine blocker, or a required human decision.
+
 ### Check readiness before implementation
 
 Check readiness for each slice, using the issue and linked records or the local equivalents.

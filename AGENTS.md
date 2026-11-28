@@ -7,6 +7,8 @@
 - A full feature request covers its issues, updates to the linked GitHub Project, feature worktree, worker sessions, and a PR marked ready for maintainer review in the verified project repository. Implementation requires interactive approval of both the architecture and test specification. The human maintainer decides when to merge.
 - An unqualified request such as “Design Create Task” starts or resumes the full feature workflow and pauses for interactive design approval before implementation. Honor explicit limits such as “draft only”, “design only”, or “local only”.
 
+After the user approves both current design documents for a full feature, immediately resume readiness checks and dispatch implementation. Treat prior approval as authorization to continue through review and the ready PR without another routine confirmation.
+
 ## Frontend skills
 
 When the user asks to install frontend skills, follow the [pack install guide](docs/install-frontend-skills.md) for the requested folder and checkout. Install on request and use the frontend pack skills the user selects for the task.
