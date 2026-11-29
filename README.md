@@ -43,7 +43,7 @@ For an existing project, bring in Shamu’s workflow files in a pull request and
 
 ## Optional frontend skills
 
-Ask **“Install frontend skills in `client/`”** for a monorepo package or **“Install frontend skills in the project root”** for a flat app. The pack goes into the selected folder’s `.agents/skills/`. Start the worker in that package and name the skill you want it to use. [Frontend pack install guide](docs/install-frontend-skills.md)
+Ask **“Install frontend skills in `client/`”** for a monorepo package or **“Install frontend skills in the project root”** for a flat app. The pack goes into the selected folder’s `.agents/skills/`. Then ask for a feature as usual. Shamu uses the pack for design direction, polish, usability checks, and browser verification. [Frontend pack install guide](docs/install-frontend-skills.md) · [Frontend workflow](docs/frontend-workflow.md)
 
 ## Reference
 
