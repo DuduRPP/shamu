@@ -4,10 +4,18 @@ Installing the [frontend pack](install-frontend-skills.md) opts that folder and 
 
 Resolve each skill's `SKILL.md` inside the feature checkout, starting at the affected package's `.agents/skills/` and walking up to the Git root. Prefer the nearest copy. The design session can read those paths from the worktree root. Pass the relevant paths in the [implementation brief](orca.md#choose-the-workers-starting-folder). The worker reads each skill when its pass begins. For a slice spanning packages, apply the frontend passes to the affected UI.
 
+## Visual references
+
+For UI work, the interviewer and designer use this step even when the optional skills are absent. Look in the affected package's `inspirations/` and the repository-root `inspirations/`, including their subfolders and any paths the user named. A flat app needs one lookup. Open relevant image files with an image viewer. Filenames alone cannot tell you which pattern matters.
+
+During grilling, use what you saw to ask about the experience. For example, if a reference has compact rows, ask whether the user wants that scanning density, its quiet typography, or both. Ask what to avoid when examples disagree, and which reference should guide the affected screen. If there are no images or you cannot view one, ask about the desired feel using concrete alternatives and the existing UI. The user can delegate the choice.
+
+In the feature spec, record each selected repo-relative path, the trait the user wants, and where it applies. Keep unconfirmed observations distinct from confirmed preferences. In the design worktree, open the available originals, translate those traits into original layout and interaction choices, and carry them into design approval. When a local image did not travel with the worktree, use the confirmed description and identify what you could not inspect. Reference images are design inputs. Use screenshots of the implemented app as delivery evidence.
+
 ## Before design approval
 
 1. **UI/UX Pro Max** (`ui-ux-pro-max`). Inspect the existing tokens, components, and adjacent flows. Use the bundled search with `--design-system` when the feature needs a new visual foundation. With an established system, reuse it and run a focused `--domain` query for the changed interaction. Validate the suggestions against the product and keep the chosen tokens and patterns in the project's existing source of truth or the feature plan.
-2. **Frontend Design** (`frontend-design`). Turn those choices into a short visual direction for the actual task and content. Decide the hierarchy, composition, type, and narrow-screen behavior within the product's identity. Record the direction in the architecture and map relevant states and interactions to browser scenarios in the test specification. Present them through the existing [design approval](orca.md#request-interactive-approval).
+2. **Frontend Design** (`frontend-design`). Use the agreed reference traits and those choices to write a short visual direction for the actual task and content. Decide the hierarchy, composition, type, and narrow-screen behavior within the product's identity. Record the direction in the architecture and map relevant states and interactions to browser scenarios in the test specification. Present them through the existing [design approval](orca.md#request-interactive-approval).
 
 ## After design approval
 

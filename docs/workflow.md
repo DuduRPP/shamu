@@ -23,7 +23,7 @@ Use the [Orca question tool](orca.md#ask-for-human-input) when human input is ne
 
 ## 1. Settle requirements and dispatch design
 
-Use [`$grill-requirements`](../.agents/skills/grill-requirements/SKILL.md) and the [feature spec](../templates/feature-spec.md). Inspect existing behavior, then ask every remaining question whose answer affects what must be built or verified. Confirm material decisions and ticket boundaries together. Record the settled revision and actual user decisions.
+Use [`$grill-requirements`](../.agents/skills/grill-requirements/SKILL.md) and the [feature spec](../templates/feature-spec.md). Inspect existing behavior and run successive question cards. After each round, explore what the answers change for the app, its users, and the cases the feature must handle. Confirm material decisions and ticket boundaries together. Record the settled revision and actual user decisions.
 
 ### Publish the issues
 

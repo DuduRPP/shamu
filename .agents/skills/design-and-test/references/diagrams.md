@@ -1,28 +1,19 @@
 # Design with Mermaid
 
-Put one Mermaid diagram first, after the revision and links. Pick the view that answers the main implementation or review question. Add a second view if it answers a different question that matters.
+Lead with the question a reviewer needs to answer. For example, “Which module owns the draft when the save fails?” Draw the shortest path through the planned code that answers it. Add a second view only when it explains another decision, such as timing or retries.
 
-| Question | Mermaid view |
+| Review question | Mermaid view |
 | --- | --- |
-| Who owns behavior and state? What data crosses boundaries? | `flowchart` with component or data flow labels |
-| What happens in order, including failures or retries? | `sequenceDiagram` |
-| What events change the state? | `stateDiagram-v2` |
-| How do domain types or persisted records relate? | `classDiagram` or `erDiagram` |
+| Who owns the behavior and where does data cross a boundary? | `flowchart` with component or data labels |
+| In what order do calls, replies and failures occur? | `sequenceDiagram` with named participants and an `alt` branch |
+| Which events allow a domain object to change state? | `stateDiagram-v2` with event labels |
+| Which records or domain types own each relationship? | `erDiagram` or `classDiagram` with cardinality or public contracts |
 
-Use names from the code or proposal and label the arrows with actions or data. Use short bullets for decisions, constraints, and impacts the diagram cannot show. A doc-only or maintenance change without technical design can record why a diagram would add nothing. Link the wider architecture when relevant and verify the Mermaid renders in the review surface or a local preview.
+## Make the diagram usable in review
 
-## Example for a task creation feature
+- Inspect the touched packages first. Label the important nodes or participants with real or proposed components, modules, or functions. Label edges with a call, payload, event, or outcome. Trace one acceptance criterion through this code and identify the test that will verify it.
+- Place a compact code map beneath the diagram. Map the named owners to repo-relative paths and symbols, mark existing and proposed code, and say what each owns. Link files that already exist. Mark external actors and services as external. Show shared boundaries only when the feature crosses them.
+- Use a few semantic colors in flowcharts. In the [worked template](../../../../templates/architecture.md), blue means UI, violet means application logic, and green means storage. Match fill, stroke, and text colors for contrast. Pair color with role labels, shapes, or line styles so the figure still reads in grayscale. For other Mermaid views, use their native grouping and branch syntax.
+- Prefer short labels and a vertical flow when a wide graph would be hard to read on a phone. Preview the Mermaid on the review surface or in a local renderer. Check clipping, contrast, and whether the main and alternate paths can be followed. A doc-only change without a technical design can explain why a diagram adds nothing.
 
-```mermaid
-flowchart LR
-    Form["TaskForm<br/>Draft, feedback, focus"] -->|submit title| Rule["Title validation"]
-    Rule -->|invalid| Form
-    Form -->|accepted title| Page["TaskPage<br/>Owns ordered tasks"]
-    Page -->|tasks| List["TaskList<br/>Renders rows"]
-```
-
-- The page owns the collection. The form owns the transient input and uses the title rule.
-- Keep one page-level interaction test for submitting a title and seeing the task. Test title boundaries at the rule if it has an independent contract.
-- Extract the list when it owns presentation or behavior worth naming. A simple list can stay inline.
-
-[GitHub Mermaid support](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams) · [Mermaid syntax](https://mermaid.js.org/intro/syntax-reference.html)
+[GitHub Mermaid support](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams) · [Mermaid flowchart styling](https://mermaid.js.org/syntax/flowchart.html#classes)
