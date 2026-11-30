@@ -23,7 +23,7 @@ Use the [Orca question tool](orca.md#ask-for-human-input) when human input is ne
 
 ## 1. Settle requirements and dispatch design
 
-Use [`$grill-requirements`](../.agents/skills/grill-requirements/SKILL.md) and the [feature spec](../templates/feature-spec.md). Inspect existing behavior, then ask every remaining question whose answer affects what must be built or verified. Confirm material decisions and ticket boundaries together. Record the settled revision and actual user decisions.
+Use [`$grill-requirements`](../.agents/skills/grill-requirements/SKILL.md) and the [feature spec](../templates/feature-spec.md). Inspect existing behavior and run successive question cards. After each round, explore what the answers change for the app, its users, and the cases the feature must handle. Confirm material decisions and ticket boundaries together. Record the settled revision and actual user decisions.
 
 ### Publish the issues
 
@@ -65,7 +65,7 @@ Keep the slice paused while a check is pending. Record the reason and what must 
 
 The feature session dispatches each ready slice to the implementation worker as its own task in the feature worktree. Pass the approval record, exact documents, dependencies, assigned paths, and commands to verify. The worker verifies readiness and uses [`$test-first`](../.agents/skills/test-first/SKILL.md). It should implement the smallest behavior at a time, commit its changes, and return failing-before and passing-after evidence. Record each verified milestone with its commit, evidence, and next step. Recheck readiness for the next slice after its prerequisites land. Use the existing approvals when their scope still covers the slice.
 
-Use the [CI guide](ci.md) for project checks. For UI work, record browser verification and capture useful screenshots while verifying the current build.
+Use the [CI guide](ci.md) for project checks. For UI work, pass the approved visual direction, the affected package, and the relevant [frontend passes and skill paths](frontend-workflow.md) to the implementer. Verify the findings, browser results, and useful screenshots from the current build.
 
 Check the [README maintenance skill](../.agents/skills/readme-maintenance/SKILL.md) when a verified slice changes what users can do or how they run the project. Update affected README content with the slice when it owns the file. If ownership is shared, send the proposed edits to the owner and include the verified README update before final review.
 

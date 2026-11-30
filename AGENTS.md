@@ -11,7 +11,7 @@ After the user approves both current design documents for a full feature, immedi
 
 ## Frontend skills
 
-When the user asks to install frontend skills, follow the [pack install guide](docs/install-frontend-skills.md) for the requested folder and checkout. Install on request and use the frontend pack skills the user selects for the task.
+Install the frontend pack on request using the [pack install guide](docs/install-frontend-skills.md). For UI work with the pack in scope, run the [frontend workflow](docs/frontend-workflow.md) as part of the feature. Honor requests to limit the skills or scope.
 
 ## Working agreements
 

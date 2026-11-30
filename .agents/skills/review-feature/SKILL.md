@@ -10,8 +10,11 @@ Work from fresh context. Use the pinned base and head, the originating issue or 
 Use the Spec and Standards checks in [Pocock’s code-review skill](references/pocock/code-review.md). Apply both in this independent worker. The feature coordinator supplies the comparison and issue, and receives the review result.
 
 - Trace each acceptance criterion and relevant architecture decision to the behavior and tests. Check scope, compatibility, error paths, concurrency, and shared contracts where the diff changes them.
+- Follow a diagrammed acceptance path through the actual files, symbols, and tests at the reviewed head. Report material differences in ownership, contracts, or failure behavior. If only a proposed path or symbol name moved, include the implemented location in the review so the maintainer can find it.
 - Look for tests coupled to internals or mocks, missing meaningful cases, unsupported verification claims, and regressions. Compare test evidence to the exact head.
 - Check that modules own coherent behavior and tests live at the public boundary that owns each scenario. Flag concrete costs of tangled responsibilities, duplicated coverage, and abstractions that hide simple logic. Check relevant security and performance risks.
+
+For UI work, compare the changed screens with the approved direction, including the chosen reference traits. Check the browser evidence against the reviewed head. When the pack was used, check the [frontend handoff](../../../docs/frontend-workflow.md#review-and-handoff) and focus follow-up on gaps and changed behavior.
 
 Report each blocking finding with the file and line, the affected requirement or constraint, and what can go wrong. Report the reviewed head, the evidence checked, and any remaining gaps. Use the [writing skill](../unslop/SKILL.md) while preserving the evidence.
 

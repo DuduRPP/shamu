@@ -36,14 +36,14 @@ For an existing project, bring in Shamu’s workflow files in a pull request and
 
 ## How a feature moves
 
-1. **Settle requirements.** The coordinator checks the repo, asks about decisions that affect the feature, records the answers, and opens or reuses GitHub issues.
-2. **Approve the design.** An agent prepares a Mermaid-first architecture proposal and a test specification in a separate Orca worktree. Approve both together in Orca before implementation starts. [Architecture template](templates/architecture.md) · [Test specification](templates/test-spec.md)
+1. **Settle requirements.** The coordinator uses short question rounds to explore the app, user journeys, and failure cases before opening or reusing issues. For UI work, put reference images in `inspirations/` at the repo root or in the affected package. The interview asks which traits should guide the feature.
+2. **Approve the design.** An agent prepares an architecture proposal with Mermaid diagrams mapped to planned files and symbols and a test specification in a separate Orca worktree. Approve both together in Orca before implementation starts. [Architecture template](templates/architecture.md) · [Test specification](templates/test-spec.md)
 3. **Implement and verify.** Workers start in the assigned package when the work is contained there. They work test-first and record verified commits. Codex handles coordination and review, and Antigravity is available for frontend implementation. [Worker launches](docs/orca.md#choose-the-workers-starting-folder) · [Model routing](AGENTS.md#model-routing)
 4. **Review on GitHub.** After independent review and required checks pass, Shamu updates the issue and marks the pull request ready. UI changes include one or two focused screenshots when available. You decide when to merge. [Maintainer handoff](docs/workflow.md#hand-off-for-maintainer-review)
 
 ## Optional frontend skills
 
-Ask **“Install frontend skills in `client/`”** for a monorepo package or **“Install frontend skills in the project root”** for a flat app. The pack goes into the selected folder’s `.agents/skills/`. Start the worker in that package and name the skill you want it to use. [Frontend pack install guide](docs/install-frontend-skills.md)
+Ask **“Install frontend skills in `client/`”** for a monorepo package or **“Install frontend skills in the project root”** for a flat app. The pack goes into the selected folder’s `.agents/skills/`. Then ask for a feature as usual. Shamu uses the pack for design direction, polish, usability checks, and browser verification. [Frontend pack install guide](docs/install-frontend-skills.md) · [Frontend workflow](docs/frontend-workflow.md)
 
 ## Reference
 
