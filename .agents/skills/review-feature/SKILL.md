@@ -14,7 +14,7 @@ Use the Spec and Standards checks in [Pocock’s code-review skill](references/p
 - Look for tests coupled to internals or mocks, missing meaningful cases, unsupported verification claims, and regressions. Compare test evidence to the exact head.
 - Check that modules own coherent behavior and tests live at the public boundary that owns each scenario. Flag concrete costs of tangled responsibilities, duplicated coverage, and abstractions that hide simple logic. Check relevant security and performance risks.
 
-For UI work, compare the changed screens with the approved direction, including the chosen reference traits. Check the browser evidence against the reviewed head. When the pack was used, check the [frontend handoff](../../../docs/frontend-workflow.md#review-and-handoff) and focus follow-up on gaps and changed behavior.
+For UI work, compare the changed screens with the approved direction, including the chosen reference traits and shared UI/UX conventions. Verify that approved changes to shared conventions are reflected in the guide and code. Check the browser evidence against the reviewed head. When the pack was used, check the [frontend handoff](../../../docs/frontend-workflow.md#review-and-handoff) and focus follow-up on gaps and changed behavior.
 
 Report each blocking finding with the file and line, the affected requirement or constraint, and what can go wrong. Report the reviewed head, the evidence checked, and any remaining gaps. Use the [writing skill](../unslop/SKILL.md) while preserving the evidence.
 
