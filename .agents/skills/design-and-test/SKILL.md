@@ -10,7 +10,7 @@ description: Design a settled feature in its Orca worktree. Write separate archi
 - Read the settled requirements, existing architecture and test files, relevant glossary and decision records, and the feature’s dependencies and assigned scope. Apply confirmed domain updates within the assigned write scope. Use the project’s existing design and verification practices.
 - Compare the expected write areas with active work. Send newly discovered shared edits to the main coordinator. Keep those changes in feature-local draft documents while the coordinator records ownership or sequencing. Apply a shared edit only after the coordinator assigns it to this feature.
 
-For UI work, inspect the [visual references](../../../docs/frontend-workflow.md#visual-references) in the feature worktree and reconcile them with the confirmed preferences. Use the [frontend design steps](../../../docs/frontend-workflow.md#before-design-approval) when the pack is in scope for the affected package. Carry the selected tokens and visual direction into the architecture and the relevant rendered states into the test specification.
+For UI work, inspect the [visual references](../../../docs/frontend-workflow.md#visual-references) in the feature worktree and reconcile them with the confirmed preferences. Use the [frontend design steps](../../../docs/frontend-workflow.md#before-design-approval) when the pack is in scope for the affected package. Follow the [shared UI/UX design guide workflow](../../../docs/frontend-workflow.md#shared-uiux-design-guide) and link the guide or proposed changes in the architecture. Map relevant rendered states into the test specification.
 
 ## Write the two documents
 

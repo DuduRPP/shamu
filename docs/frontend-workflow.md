@@ -12,6 +12,12 @@ During grilling, use what you saw to ask about the experience. For example, if a
 
 In the feature spec, record each selected repo-relative path, the trait the user wants, and where it applies. Keep unconfirmed observations distinct from confirmed preferences. In the design worktree, open the available originals, translate those traits into original layout and interaction choices, and carry them into design approval. When a local image did not travel with the worktree, use the confirmed description and identify what you could not inspect. Reference images are design inputs. Use screenshots of the implemented app as delivery evidence.
 
+## Shared UI/UX design guide
+
+When UI work uses reference images or establishes UI/UX conventions, create or update the application's shared design guide. Use the project's existing guide, such as `DESIGN.md`, or start `docs/design-system.md` from the [UI/UX template](../templates/design-system.md). This applies with or without the frontend pack. For an app in a monorepo, use its existing documentation location and link the guide from the app's README or package instructions.
+
+Read the guide before designing each UI feature. Record approved, reusable choices with exact values and links to the tokens or components that implement them. Explain how each selected reference informed those choices. Keep screen-specific decisions in the feature architecture. If the feature needs to change a shared convention, include the proposed guide changes in the existing design approval and update the shared guide within the coordinator's assigned scope. Keep it aligned with the implementation when approved changes ship.
+
 ## Before design approval
 
 1. **UI/UX Pro Max** (`ui-ux-pro-max`). Inspect the existing tokens, components, and adjacent flows. Use the bundled search with `--design-system` when the feature needs a new visual foundation. With an established system, reuse it and run a focused `--domain` query for the changed interaction. Validate the suggestions against the product and keep the chosen tokens and patterns in the project's existing source of truth or the feature plan.
