@@ -1,5 +1,7 @@
 # Repository instructions
 
+**Do not make mistakes.**
+
 ## Feature requests
 
 - When asked to design, build, add, or implement a product feature, use the [feature workflow](docs/workflow.md). Resume matching work or start the [requirements interview](.agents/skills/grill-requirements/SKILL.md) from a request such as “Develop Create Task.”
@@ -20,6 +22,7 @@ Install the frontend pack on request using the [pack install guide](docs/install
 - Commit verified slices as work progresses. Use [Conventional Commits and feature progress](docs/progress.md) to keep the branch, issues, and linked Project current.
 - Prefer small interfaces, clear ownership, and existing patterns. Add abstractions for a concrete need. Use comments for non-obvious reasoning or constraints.
 - Read the instructions for your stage and follow links as needed. Reuse [recorded decisions and verification](docs/workflow.md#reuse-feature-context).
+- Use [focused reporting](.agents/skills/focused-reporting/SKILL.md) for routine developer and reviewer reports. Keep worker briefs, source reads, and log excerpts focused.
 - Use the [writing skill](.agents/skills/unslop/SKILL.md) when editing project artifacts. Reuse it during the session.
 
 ## Model routing

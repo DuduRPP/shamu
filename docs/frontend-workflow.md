@@ -23,6 +23,8 @@ Read the guide before designing each UI feature. Record approved, reusable choic
 1. **UI/UX Pro Max** (`ui-ux-pro-max`). Inspect the existing tokens, components, and adjacent flows. Use the bundled search with `--design-system` when the feature needs a new visual foundation. With an established system, reuse it and run a focused `--domain` query for the changed interaction. Validate the suggestions against the product and keep the chosen tokens and patterns in the project's existing source of truth or the feature plan.
 2. **Frontend Design** (`frontend-design`). Use the agreed reference traits and those choices to write a short visual direction for the actual task and content. Decide the hierarchy, composition, type, and narrow-screen behavior within the product's identity. Record the direction in the architecture and map relevant states and interactions to browser scenarios in the test specification. Present them through the existing [design approval](orca.md#request-interactive-approval).
 
+Plan automated browser checks for critical workflows or regressions that depend on browser behavior, such as keyboard interaction, navigation, or persistence. Prefer Playwright when the project can run it and reuse any equivalent browser suite already in place. Use stable user-facing locators and deterministic fixtures. Run the browser suite in existing frontend CI when practical. Keep focused unit and integration tests for other behavior. [Playwright best practices](https://playwright.dev/docs/best-practices)
+
 ## After design approval
 
 Build the approved behavior [test-first](../.agents/skills/test-first/SKILL.md). Once there is a working preview, the implementation worker applies these passes to the changed flow.
