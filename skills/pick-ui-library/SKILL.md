@@ -54,9 +54,10 @@ Reach for motion when you need springs, layout animations, exit animations, or g
 | Task | Library |
 | --- | --- |
 | Real-time / streaming charts | [Liveline](https://github.com/benjitaylor/liveline) |
-| General charts (static or interactive dashboards) | [recharts](https://recharts.org) |
+| Standalone charts and custom data visualizations | [Recharts](https://recharts.org) |
+| React dashboard blocks with charts, KPI cards, tables, and a shared layout | [BoardUI](https://github.com/BoardUI/boardui) |
 
-The split: if data points arrive live and the chart scrolls with time, use Liveline. Everything else is recharts.
+Use Liveline for scrolling time series and Recharts for standalone charts. Consider BoardUI when a dashboard benefits from coordinated blocks and the project already supports React, Tailwind CSS v4, and React Aria or has approved adopting them. Check the catalog for the chart type you need. Bring in only the blocks that fit the existing design system.
 
 ### Interaction & performance
 
